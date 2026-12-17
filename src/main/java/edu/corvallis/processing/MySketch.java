@@ -42,7 +42,11 @@ public class MySketch extends ProcessingSketch {
             while (s.hasNextLine()) {
                 String line = s.nextLine();
                 println(line);   // proves the file is being read; remove once parsing works
-
+                String[] spline = split(line, " ");
+                String mo = spline[0];
+                int da = parseInt(spline[1]);
+                int te = parseInt(spline[2]);
+                
                 // TODO 1: Split line into parts.
                 //         Store the month as a String.
                 //         Convert the day and temperature to ints with Integer.parseInt().
@@ -88,8 +92,8 @@ public class MySketch extends ProcessingSketch {
         text(minT + "°F", 40, 290);
         text(maxT + "°F", 730, 290);
     }
-
-    //Main method
+    
+    //Main method    
     public static void main(String[] args) {
         launch(MySketch.class);
     }
